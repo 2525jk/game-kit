@@ -1,0 +1,46 @@
+; The kit's own Godot project: open it to browse the demos. To use the kit in a game,
+; copy addons/game_kit/ into that game and enable "Game Kit" under Project Settings > Plugins.
+
+config_version=5
+
+[application]
+
+config/name="Game Kit"
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+KitClock="*res://addons/game_kit/core/kit_clock.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/game_kit/plugin.cfg")
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="mobile"
+
+[shader_globals]
+
+game_time={
+"type": "float",
+"value": 0.0
+}
+calm_flashes={
+"type": "float",
+"value": 0.0
+}
+high_brightness={
+"type": "float",
+"value": 0.0
+}

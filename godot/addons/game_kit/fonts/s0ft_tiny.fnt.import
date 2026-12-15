@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://csg68j086j8hh"
+path="res://.godot/imported/s0ft_tiny.fnt-a4ce322bb9f48e5baf0c027554791358.fontdata"
+
+[deps]
+
+source_file="res://addons/game_kit/fonts/s0ft_tiny.fnt"
+dest_files=["res://.godot/imported/s0ft_tiny.fnt-a4ce322bb9f48e5baf0c027554791358.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

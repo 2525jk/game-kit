@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://um1he4iski24"
+path="res://.godot/imported/s0ft_key.fnt-f13aad1e338b773f0f5ab1e4187b3a2d.fontdata"
+
+[deps]
+
+source_file="res://addons/game_kit/fonts/s0ft_key.fnt"
+dest_files=["res://.godot/imported/s0ft_key.fnt-f13aad1e338b773f0f5ab1e4187b3a2d.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

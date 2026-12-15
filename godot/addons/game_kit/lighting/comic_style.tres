@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LightStyle" format=3]
+
+[ext_resource type="Script" path="res://addons/game_kit/lighting/light_style.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+light_pixel = 1
+smoothing = 2
+tone_starts = Vector3(0.25, 0.6, 1.1)
+mid_level = 0.8
+lit_level = 1.15
+hot_mix = 0.4
+iridescence = 0.4
+halftone_width = 0.6
+light_saturation = 1.1
+shadow_saturation = 0.55
+vivid = 0.6
+shadow_flatten = 0.4
+ink_strength = 0.0
+ink_darkness = 0.1
+ink_width = 2
+hatching = 0.35
+occlusion = 0.5
+occlusion_reach = 12.0
+occlusion_face_on = 0.5
+occlusion_lean = 6.0
+occlusion_round = 0.35
+vignette = 0.4
+vignette_start = 0.5
+mood_dots = 4.0

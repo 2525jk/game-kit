@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d2foumufxxbya"
+path="res://.godot/imported/s0ft_bold_key.fnt-33a291c937ef02692057e9f69dd91016.fontdata"
+
+[deps]
+
+source_file="res://addons/game_kit/fonts/s0ft_bold_key.fnt"
+dest_files=["res://.godot/imported/s0ft_bold_key.fnt-33a291c937ef02692057e9f69dd91016.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

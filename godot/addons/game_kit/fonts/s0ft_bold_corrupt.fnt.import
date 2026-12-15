@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://4iong1fwnhxp"
+path="res://.godot/imported/s0ft_bold_corrupt.fnt-407d0fbb8478130d2d7b710cff44b916.fontdata"
+
+[deps]
+
+source_file="res://addons/game_kit/fonts/s0ft_bold_corrupt.fnt"
+dest_files=["res://.godot/imported/s0ft_bold_corrupt.fnt-407d0fbb8478130d2d7b710cff44b916.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
