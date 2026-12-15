@@ -14,6 +14,14 @@ viruses, `main.gd`, rooms): read those as the example they were written for.
 global (the plugin and `KitClock` provide it), `calm` = the `calm_flashes` global,
 `bright` = `high_brightness`, `Lighting` = a `Lighting` node in the scene.
 
+## Core
+
+| Kit | What | From |
+|---|---|---|
+| `core/time_juice.gd` (`TimeJuice`) | Hit-stop and slow motion on `Engine.time_scale` with a real-time watchdog, so the game can never get stuck slow; overlapping calls extend, and it leaves alone a speed it didn't set | RL `scripts/autoload/juice.gd` |
+| `core/atomic_json.gd` (`AtomicJson`) | Crash-safe JSON saves: write to `.tmp`, then rename; reads recover an orphaned `.tmp` | RL `scripts/autoload/save_manager.gd` |
+| `core/kit_settings.gd` (`KitSettings`), `core/kit_clock.gd` | The kit's own: accessibility toggles, and the pausable `game_time` shader clock | (new) |
+
 ## Lighting
 
 | Kit | What | Needs | From |
@@ -24,7 +32,7 @@ global (the plugin and `KitClock` provide it), `calm` = the `calm_flashes` globa
 | `lighting/cookie_light.gd` (`CookieLight`) | Light shaped by a texture (fans, grates, windows, caustics...): spin, scroll, shimmer. `PRESETS`, `from_preset()` | Lighting, clock | RL |
 | `lighting/light_style.gd` (`LightStyle`) + `comic_style.tres` | Every knob of the look as an Inspector resource; `comic_style.tres` is the roguelike's tuned style | | RL `resources/lighting/` |
 | `lighting/cookies/*.png` | 10 cookie textures (white = light) | | RL `assets/sprites/lighting/` |
-| `lighting/*.gdshader(inc)` | The passes: `gi`, `smooth`, `cap`, `composite`; `glow_key`, `outline_glow` (glow mirrors), `light_cookie(_shadow)`, `lamp_cone`, `dark_lift` | | RL |
+| `lighting/*.gdshader(inc)` | The passes: `gi`, `smooth`, `cap`, `composite`; `glow_key`, `outline_glow` (glow mirrors), `light_cookie(_shadow)`, `dark_lift` | | RL |
 
 Guide and gotchas: [docs/lighting.md](docs/lighting.md).
 
@@ -37,7 +45,6 @@ Guide and gotchas: [docs/lighting.md](docs/lighting.md).
 | `fx/trail.gd` | A streak behind anything that flies; shrinks into place when the flier dies | | RL |
 | `fx/air_motes.gd` | Dust, pollen, embers drifting through a room, tiled across the view | (Lighting for dust) | RL |
 | `fx/drop_shadow.gd` | Pixel ellipse shadows that sit at a sprite's feet; in side view they raycast to the ground and shrink with height | | RL |
-| `fx/one_shot_particles.gd`, `hit_spark.tscn`, `death_burst.tscn` | Simple CPU particle bursts that free themselves | | RL |
 
 ## Shaders (`shaders/`)
 
@@ -46,31 +53,23 @@ All `canvas_item`. Most read their uniforms' doc comments at the top of the file
 | Kit | What | Needs | From (RL) |
 |---|---|---|---|
 | `vector_crt` | An old monochrome monitor's glass: fisheye, scanlines, magnetic waves, static | calm | `scenes/minigames/` |
-| `popup_grit`, `popup_glow` | A worn window frame (grain, dust, dead pixels) and a coloured glow leaking round it | calm | `scenes/minigames/` |
 | `crt_overlay` | CRT glass over the whole screen | | `scenes/ui/` |
-| `dialogue_scanlines` | Faint scanlines drifting down a box | | `scenes/ui/` |
 | `glitch_wipe` | Screen transition: tears into bands that slide apart | calm | `scenes/ui/` |
-| `screen_blur` | Light full-screen blur | | `scenes/ui/` |
 | `colour_blind` | Daltonization filter for protan/deutan/tritan players | | `scenes/ui/` |
 | `glitch` + `outline_lean.gdshaderinc` | A sprite glitching: sliced rows jumping, red/cyan anaglyph border | clock, calm | `scenes/enemies/` |
-| `aurora` | A sky's aurora curtains and a star's corona | | `scenes/ui/` |
-| `circuit_traces` | Glowing circuit traces round the screen's edges (needs a trace map texture) | | `scenes/ui/` |
-| `snow_fall`, `snow_sparkle`, `orbit_snow` + `snow_flake.gdshaderinc` | Iridescent snowflakes on MultiMeshes; glints on lying snow | | `scenes/ui/` |
-| `thin_film.gdshaderinc` | Thin-film iridescence (soap-bubble rainbow), shared by several | | `scenes/ui/` |
-| `twinkle.gdshaderinc` | How a star twinkles | | `scripts/world/` |
+| `thin_film.gdshaderinc` | Thin-film iridescence (soap-bubble rainbow), used by `vector_crt` | | `scenes/ui/` |
+| `twinkle.gdshaderinc` | How a star twinkles (used by `ui/starfield.gd`) | | `scripts/world/` |
 | `rift` | A rip in the air with ragged shifting edges | clock | `scripts/world/` |
 | `sun_shaft` | Additive haze of sunlight through a window | clock | `scripts/world/` |
-| `steam`, `flame_jet`, `flame_light`, `gravity_surge`, `fire_tornado` | Hazards in whole world pixels: billowing steam, a jet of fire and its light, streaks of pull, a fire funnel | clock | `scenes/rooms/hazards/`, `scenes/enemies/` |
+| `steam`, `flame_jet`, `fire_tornado` | Hazards in whole world pixels: billowing steam, a jet of fire, a fire funnel | clock | `scenes/rooms/hazards/`, `scenes/enemies/` |
 
 ## UI
 
 | Kit | What | Needs | From (RL) |
 |---|---|---|---|
 | `ui/glitch_label.gd` (`GlitchLabel`) | A label that decays: every few seconds it flickers into a corrupt font, scrambles a letter, tears red or cyan | | `scripts/ui/` |
-| `ui/menu_glitch.gd` | A selection cursor's glitch | | `scripts/ui/` |
 | `ui/hud_pop.gd` | Squash-and-stretch for HUD controls | | `scripts/ui/` |
 | `ui/pop_burst.gd` | A four-point glint and a ring of chunky bits for HUD moments | | `scripts/ui/` |
-| `ui/button_light.gd` | A light sweeping over a button's face | | `scripts/ui/` |
 | `ui/starfield.gd` | Three layers of drifting pixel stars, with spiky sun-stars | | `scripts/ui/` |
 | `ui/text_wrap.gd` | Even line wrapping (no lonely last word) | | `scripts/ui/` |
 
@@ -82,16 +81,16 @@ All `canvas_item`. Most read their uniforms' doc comments at the top of the file
 
 ## Fonts (`fonts/`)
 
-BMFont pixel fonts made by `tools/generate_font.py` (it regenerates them pixel for pixel).
+BMFont pixel fonts made by `tools/generate_font.py` (it regenerates them pixel for pixel, and
+makes the slim sign letters and other corrupt twins too, which aren't shipped here).
 Use sizes that are whole multiples (the bold one: 10, 20, 30).
 
 | Font | What |
 |---|---|
 | `s0ft_bold` | Chunky UI capitals, rounded corners, 8 px tall |
 | `s0ft_bold_key` | Keycap letters for naming keys and buttons |
-| `s0ft` / `s0ft_key` | Slim letters for signs painted in the world |
 | `s0ft_tiny` | 3x5 capitals |
-| `*_corrupt` | Each one's glitched twin (for `GlitchLabel`) |
+| `s0ft_bold_corrupt` | The bold font's glitched twin (`GlitchLabel`'s default) |
 
 ## Tools (`tools/`)
 
@@ -115,9 +114,13 @@ Windows, C#, WinRT Bluetooth LE. Not compiled in this repo's checks (Windows onl
 
 ## Worth harvesting next
 
-Spotted in the source repos but not yet cut loose (each needs its game ties removed first):
-the vector-monitor minigame pop-up (`scenes/minigames/`), the dialogue system with typed
-voice chirps (`Dialogue`, `DialogueVoice`), `MenuNav` + `CircuitFx` menus, the code-drawn
-art pipeline's palette helpers (`tools/art/`), hanging lamps (`scripts/world/hanging_lamp.gd`),
-`Juice` (hit-stop and slow motion), the save manager's atomic JSON writes, and `collab.py`
-(several Claude sessions sharing one checkout).
+The kit is curated: highlights and genuinely reusable bits only, not everything a game
+has. Candidates that clear that bar, each needing its game ties cut first:
+- **The dialogue box with typed voice chirps** (roguelike `Dialogue`, `DialogueVoice`): the
+  chirp generator is already here; the player that pitches chirps from letters is not.
+- **The vector-monitor minigame pop-up** (roguelike `scenes/minigames/`): the window, CRT
+  glass and worn frame as one reusable "game inside a game" shell.
+
+Looked at and left out: plain CPU particles, title-screen-only snow and sky shaders,
+minigame-specific frame shaders, small scanline/blur shaders, menu pieces that need the
+game's menu system, niche hazard shaders, and most of the font variants.

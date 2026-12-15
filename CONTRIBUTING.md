@@ -3,6 +3,17 @@
 Something in a game turned out great: a fire effect, a menu wobble, a sound recipe. Here is
 how it moves into the kit without the game noticing.
 
+## 0. Is it worth it?
+
+The kit is curated. Bring something over if it's either:
+- **a highlight**: something striking enough that the next game would want to show it off
+  (the lighting, the impact effects, the CRT glass), or
+- **a genuinely useful bit**: plumbing every game needs and nobody wants to rewrite
+  (hit-stop, crash-safe saves, a colour blind filter).
+
+Leave it in its game if it only makes sense there, needs half of that game to work, or is
+small enough to rewrite in five minutes.
+
 ## 1. Copy, never move
 
 Copy the files from the game's repo into the kit. Don't delete or edit them in the game;
@@ -50,11 +61,12 @@ From the repo root, with Godot 4.7 on your PATH as `godot`:
 ```sh
 godot --headless --path godot --import                          # import once
 godot --headless --path godot -s res://tests/check_load.gd      # every script and resource loads
+godot --headless --path godot -s res://tests/check_core.gd      # the core helpers behave
 godot --path godot -s res://tests/compile_shaders.gd            # every shader compiles (needs a display or xvfb-run)
 godot --path godot --fixed-fps 60 -s res://tests/render_demo.gd # screenshots of the demo into user://
 ```
 
-`check_load.gd` exits non-zero on failure; for shaders, look for `SHADER ERROR` in the
+`check_load.gd` and `check_core.gd` exit non-zero on failure; for shaders, look for `SHADER ERROR` in the
 output. If your piece is visual, add it to `godot/demo/demo.gd` so people can see it.
 
 Python tools: run them into a scratch folder (`SFX_OUT=/tmp/x python tools/generate_sfx.py`).

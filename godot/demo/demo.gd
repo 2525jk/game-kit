@@ -2,8 +2,8 @@ extends Node2D
 ## The kit's showroom: a dark room lit by the comic-book GI lighting, with walls casting
 ## shadows, a pulsing lamp, a flickering one, a fan cookie light, drifting embers, and a
 ## light you steer with the mouse (it leaves a trail).
-##   Left click:  a hit (impact sparks + a light flash + a shockwave)
-##   Right click: a kill (glitch ring + a light ring + a screen glitch)
+##   Left click:  a hit (impact sparks + a light flash + a shockwave + hit-stop)
+##   Right click: a kill (glitch ring + a light ring + a screen glitch + slow motion)
 ##   1 / 2 / 3:   cycle the cookie preset, toggle Reduce Flashing, toggle High Brightness
 ## Everything is built in code so it reads top to bottom as a usage example.
 
@@ -26,6 +26,7 @@ var _cursor_light: Node2D
 var _cookie: CookieLight
 var _cookie_index: int = 0
 var _screen_fx: Node2D
+var _juice: TimeJuice
 var _status: Label
 
 
@@ -75,6 +76,8 @@ func _ready() -> void:
 	# 6. Screen effects (shockwaves and glitch), over the lit world.
 	_screen_fx = SCREEN_FX.new()
 	add_child(_screen_fx)
+	_juice = TimeJuice.new()  # (in a game, make it an autoload)
+	add_child(_juice)
 
 	# 7. UI on its own layer: a glitching title and the controls.
 	var ui := CanvasLayer.new()
@@ -123,10 +126,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			IMPACT_FX.hit(self, at, direction, true)
 			Lighting.flash(at, Color(1.0, 0.95, 0.9), 40.0, 2.0, 0.2)
 			_screen_fx.wave(at, 3.0, 170.0, 0.45)
+			_juice.hit_stop(0.06)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			IMPACT_FX.kill(self, at, 24.0)
 			Lighting.ring(at, 12.0, 300.0, Color(0.6, 0.95, 1.0), 1.4, 1.0)
 			_screen_fx.glitch(0.8, 0.3)
+			_juice.slow_motion(0.35)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_1:
